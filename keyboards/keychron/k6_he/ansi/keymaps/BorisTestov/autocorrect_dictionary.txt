@@ -1,0 +1,78 @@
+git: -> git
+it init: -> git init
+it add: -> git add
+it commit: -> git commit
+it push: -> git push
+it pull: -> git pull
+it clone: -> git clone
+it status: -> git status
+it log: -> git log
+it branch: -> git branch
+it checkout: -> git checkout
+it merge: -> git merge
+it stash: -> git stash
+it rebase: -> git rebase
+it diff: -> git diff
+it reset: -> git reset
+it tag: -> git tag
+it fetch: -> git fetch
+it comimt: -> git commit
+it commti: -> git commit
+
+retrun: -> return
+defualt: -> default
+funtion: -> function
+lamda: -> lambda
+pritn: -> print
+prnit: -> print
+reutrn: -> return
+clas: -> class
+calss: -> class
+assgin: -> assign
+exceprt: -> except
+finall: -> finally
+impotr: -> import
+improt: -> import
+yeild: -> yield
+rais: -> raise
+breka: -> break
+contineu: -> continue
+
+:algoritm: -> algorithm
+:algorithim: -> algorithm
+:algorthm: -> algorithm
+:authenticaion: -> authentication
+:authorizaton: -> authorization
+:autentication: -> authentication
+:autherization: -> authorization
+:cryptcurreny: -> cryptocurrency
+:cryptocurrnecy: -> cryptocurrency
+:cryptograhpy: -> cryptography
+:cryptgraphy: -> cryptography
+:desentralized: -> decentralized
+:descentralised: -> decentralized
+:destribited: -> distributed
+:distribued: -> distributed
+:finace: -> finance
+:finanical: -> financial
+:finacnial: -> financial
+:kubernets: -> Kubernetes
+:ledgar: -> ledger
+:neabank: -> neobank
+:nekobank: -> neobank
+:openbakning: -> open banking
+:platfrom: -> platform
+:pltaform: -> platform
+:protoclol: -> protocol
+:regulationg: -> regulation
+:regulatoin: -> regulation
+:resilienc: -> resilience
+:scalibility: -> scalability
+:scalibilty: -> scalability
+:securtiy: -> security
+:secuirity: -> security
+:seralization: -> serialization
+:serializaton: -> serialization
+:transacion: -> transaction
+:transcation: -> transaction
+:transactiion: -> transaction
