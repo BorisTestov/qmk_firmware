@@ -42,18 +42,11 @@ enum custom_keycodes {
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [MAC_BASE] = LAYOUT_ansi_68(
-        KC_ESC,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_PGUP,
-        KC_TAB,   KC_Q,     KC_W,     KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  KC_PGDN,
-        KC_CAPS,  KC_A,     KC_S,     KC_D,     KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,            KC_ENT,   KC_HOME,
-        KC_LSFT,            KC_Z,     KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_RSFT,  KC_UP,    KC_END,
-        KC_LCTL,  KC_LOPTN, KC_LCMMD,                               KC_SPC,                       KC_RCMMD, MO(MAC_FN1),  MO(LAYER_1),  KC_LEFT,  KC_DOWN,  KC_RGHT),
-
-    [MAC_FN1] = LAYOUT_ansi_68(
-        KC_GRV,   KC_BRID,  KC_BRIU,  KC_MCTRL, KC_LNPAD, RGB_VAD,  RGB_VAI,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  _______,  RGB_MOD,
-        _______,  BT_HST1,  BT_HST2,  BT_HST3,  P2P4G,    _______,  _______,  _______,  _______,  _______, _______,  _______,  _______,  _______,  _______,
-        RGB_TOG,  RGB_MOD,  RGB_VAI,  RGB_HUI,  RGB_SAI,  RGB_SPI,  _______,  _______,  _______,  _______,  _______,  _______,            _______,  _______,
-        _______,            RGB_RMOD, RGB_VAD,  RGB_HUD,  RGB_SAD,  RGB_SPD,  NK_TOGG,  _______,  _______,  _______,  _______,  _______,  _______,  _______,
-        _______,  _______,  _______,                                _______,                      _______,  _______,  _______,  _______,  _______,  _______),
+        KC_GRAVE,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_DEL,
+        KC_TAB,   KC_Q,     LS_UP,    KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,     KC_LBRC,  KC_RBRC,  KC_BSLS,  COPY,
+        TD(TD_LCTRL),  LS_LEFT,  LS_DOWN,  LS_RGHT,   KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,  KC_QUOT,            KC_ENT,   PASTE ,
+        KC_LSFT,            KC_Z,     KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,   KC_SLSH,  KC_RSFT,  KC_UP,    TD(TD_LAYER_MO_OSL),
+        TD(TD_EN),  KC_LGUI,  KC_LALT,                                KC_SPC,                       KC_RALT,  TD(TD_RCTRL),  TD(TD_RU),  KC_LEFT,  KC_DOWN,  KC_RGHT),
 
     [WIN_BASE] = LAYOUT_ansi_68(
         KC_GRAVE,   KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,  KC_DEL,
@@ -134,6 +127,18 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 tap_code16(S(KC_INS));
             }
             return false;
+        case LS_UP:
+            return false;
+        case LS_LEFT:
+        case LS_RGHT:
+        case LS_DOWN:
+        {
+            uint8_t r = record->event.key.row;
+            uint8_t c = record->event.key.col;
+            if ((r == 2 && c == 1) || (r == 2 && c == 2) || (r == 2 && c == 3))
+                return false;
+            return true;
+        }
     }
     return true;
 }
@@ -150,27 +155,46 @@ void matrix_scan_user(void) {
 
 void keyboard_post_init_user(void) {
     uint8_t original_profile = get_current_he_profile();
-
-    uint8_t DEEP_ACTUATION_POINT = 30;
-    set_key_actuation_point(1, 0, DEEP_ACTUATION_POINT); // Tab
-    set_key_actuation_point(2, 0, DEEP_ACTUATION_POINT); // Caps
-    set_key_actuation_point(3, 0, DEEP_ACTUATION_POINT); // Lshift
-    set_key_actuation_point(4, 0, DEEP_ACTUATION_POINT); // Lctrl
-    set_key_actuation_point(4, 1, DEEP_ACTUATION_POINT); // LWin
-    set_key_actuation_point(4, 2, DEEP_ACTUATION_POINT); // Lalt
-    set_key_actuation_point(4, 9, DEEP_ACTUATION_POINT); // Ralt
-    set_key_actuation_point(4, 10, DEEP_ACTUATION_POINT); // RWin
-    set_key_actuation_point(4, 11, DEEP_ACTUATION_POINT); // Rctrl
-    set_key_actuation_point(3, 12, DEEP_ACTUATION_POINT); // Rshift
-    set_key_actuation_point(2, 13, DEEP_ACTUATION_POINT); // Enter
-
+    uint8_t DEEP_ACTUATION_POINT     = 30;
     uint8_t RAPID_TRIGGER_PRESS_SENS = 3;
     uint8_t RAPID_TRIGGER_RELEASE_SENS = 3;
-    set_key_rapid_trigger(0, 13, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Backspace
-    set_key_rapid_trigger(3, 13, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow up
-    set_key_rapid_trigger(4, 12, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow left
-    set_key_rapid_trigger(4, 12, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow down
-    set_key_rapid_trigger(4, 12, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow right
+
+    for (uint8_t p = 0; p < 2; p++) {
+        switch_he_profile(p);
+
+        set_key_actuation_point(1, 0, DEEP_ACTUATION_POINT);  // Tab
+        set_key_actuation_point(2, 0, DEEP_ACTUATION_POINT);  // Caps
+        set_key_actuation_point(3, 0, DEEP_ACTUATION_POINT);  // Lshift
+        set_key_actuation_point(4, 0, DEEP_ACTUATION_POINT);  // Lctrl
+        set_key_actuation_point(4, 1, DEEP_ACTUATION_POINT);  // LWin
+        set_key_actuation_point(4, 2, DEEP_ACTUATION_POINT);  // Lalt
+        set_key_actuation_point(4, 9, DEEP_ACTUATION_POINT);  // Ralt
+        set_key_actuation_point(4, 10, DEEP_ACTUATION_POINT); // RWin
+        set_key_actuation_point(4, 11, DEEP_ACTUATION_POINT); // Rctrl
+        set_key_actuation_point(3, 12, DEEP_ACTUATION_POINT); // Rshift
+        set_key_actuation_point(2, 13, DEEP_ACTUATION_POINT); // Enter
+
+        set_key_rapid_trigger(0, 13, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Backspace
+        set_key_rapid_trigger(3, 13, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow up
+        set_key_rapid_trigger(4, 12, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow left
+        set_key_rapid_trigger(4, 13, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow down
+        set_key_rapid_trigger(4, 14, RAPID_TRIGGER_PRESS_SENS, RAPID_TRIGGER_RELEASE_SENS);  // Arrow right
+    }
+
+    switch_he_profile(0);
+    set_key_game_controller(1, 2, LS_UP);
+    set_key_game_controller(2, 1, LS_LEFT);
+    set_key_game_controller(2, 2, LS_DOWN);
+    set_key_game_controller(2, 3, LS_RGHT);
 
     switch_he_profile(original_profile);
+}
+
+layer_state_t default_layer_state_set_user(layer_state_t state) {
+    if (get_highest_layer(state) == MAC_BASE) {
+        switch_he_profile(0);
+    } else if (get_highest_layer(state) == WIN_BASE) {
+        switch_he_profile(1);
+    }
+    return state;
 }
